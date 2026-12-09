@@ -1041,7 +1041,7 @@ Menu Principal - Mods - Mods de Servidor - Amontoado de Roupas
 }
 
 name                    = ChooseTranslationTable(STRINGS.NAME)
-version                 = "3.2-B"
+version                 = "3.3-B"
 
 description             = ChooseTranslationTable(STRINGS.DESCRIPTION)
 

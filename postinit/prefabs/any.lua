@@ -16,9 +16,13 @@ local function AnyFollowerClothingPostInit(inst)
         local _onunequipfn = inst.components.equippable.onunequipfn
 
         inst.components.equippable.onequipfn = function(inst, owner, ...)
+            if _onequipfn ~= nil then
+                _onequipfn(inst, owner, ...)
+            end
+
             if IsValidWearer(owner) then
                 if inst.components.fueled ~= nil then
-                    inst._wasconsuming = inst.components.fueled:IsConsuming()
+                    inst._wasconsuming = inst.components.fueled.consuming
                     inst.components.fueled:StopConsuming()
                 end
 
@@ -26,10 +30,6 @@ local function AnyFollowerClothingPostInit(inst)
                     inst._wasperishing = inst.components.perishable:IsPerishing()
                     inst.components.perishable:StopPerishing()
                 end
-            end
-
-            if _onequipfn ~= nil then
-                return _onequipfn(inst, owner, ...)
             end
         end
 
@@ -53,7 +53,7 @@ local function AnyFollowerClothingPostInit(inst)
             end
 
             if _onunequipfn ~= nil then
-                return _onunequipfn(inst, owner, ...)
+                _onunequipfn(inst, owner, ...)
             end
         end
     end
